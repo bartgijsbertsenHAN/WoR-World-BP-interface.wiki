@@ -1,0 +1,24 @@
+@startuml Component diagram voor de robotarm
+
+title Component diagram voor de robotarm
+
+skinparam Linetype ortho
+skinparam componentStyle uml2
+
+component "Robot arm" as Robotarm
+interface ISerial
+component Application
+component "ROS-node" as ROS {
+    component Driver
+}
+
+
+interface IROS
+
+Robotarm - ISerial
+Driver - IROS
+ISerial )-# Driver
+
+IROS )- Application
+
+@enduml
