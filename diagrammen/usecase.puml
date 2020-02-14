@@ -34,7 +34,7 @@ rectangle {
     (Beweeg naar positie in tijd) <.. (Beweeg naar //Park//) : <<include>>
     (Beweeg naar positie in tijd) <.. (Beweeg naar //Ready//) : <<include>>
     (Beweeg naar positie in tijd) <.. (Beweeg naar //Straight up//) : <<include>>
-    (Beweeg naar //Park//) <.. (Initialiseer)
+    (Beweeg naar //Park//) <.. (Initialiseer) : <<include>>
 }
 
 
