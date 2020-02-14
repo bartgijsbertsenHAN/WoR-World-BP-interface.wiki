@@ -4,38 +4,23 @@ title Use case diagram voor de robotarm
 
 :Gebruiker:
 
-package Logger {
-    (Log tekst)
-    (Log informatie)
-    (Log debug)
-    (Log waarschuwing)
 
-    (Log tekst) <.. (Log informatie) : <<include>>
-    (Log tekst) <.. (Log debug) : <<include>>
-    (Log tekst) <.. (Log waarschuwing) : <<include>>
+package "Robot arm" {
+    (Beweeg naar positie)
+    (Initialiseer)
+
+    (Beweeg naar positie) <.. (Initialiseer) : <<include>>
 }
 
 rectangle {
-    (Servo's kalibreren)
-    (Noodstop)
-    (Opdracht toevoegen aan wachtrij)
-    (Begrenzing instellen per as)
-    (Beweeg naar positie in tijd)
-    (Beweeg naar //Park//)
-    (Beweeg naar //Ready//)
-    (Beweeg naar //Straight up//)
-    (Initialiseer)
+    (Beweeg robotarm)
+    (Kalibreren)
 
-    :Gebruiker: - (Opdracht toevoegen aan wachtrij)
-    :Gebruiker: - (Servo's kalibreren)
-    :Gebruiker: - (Noodstop)
-    :Gebruiker: - (Begrenzing instellen per as)
-
-    (Beweeg naar positie in tijd) <.. (Beweeg naar //Park//) : <<include>>
-    (Beweeg naar positie in tijd) <.. (Beweeg naar //Ready//) : <<include>>
-    (Beweeg naar positie in tijd) <.. (Beweeg naar //Straight up//) : <<include>>
-    (Beweeg naar //Park//) <.. (Initialiseer) : <<include>>
+    :Gebruiker: - (Beweeg robotarm)
+    :Gebruiker: - (Kalibreren)
 }
+
+(Beweeg robotarm) - (Beweeg naar positie)
 
 
 
