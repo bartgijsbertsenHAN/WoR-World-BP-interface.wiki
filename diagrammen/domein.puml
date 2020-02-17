@@ -1,0 +1,23 @@
+@startuml Domein model voor de robotarm
+
+title Domein model voor de robotarm
+
+class "Robot arm" as Robotarm
+{
+    Vrijheidsgraden
+    Bewegingslimieten
+}
+
+class Applicatie {
+    Motion planner
+}
+
+class Configuratiebestand {
+    Grenzen van vrijheidsgraden
+    Kalibratiewaarden
+}
+
+Robotarm - Applicatie
+Applicatie - Configuratiebestand
+
+@enduml
