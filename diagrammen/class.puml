@@ -1,0 +1,67 @@
+@startuml Class diagram voor de robotarm
+
+title Class diagram voor de robotarm
+
+package Application {
+
+    interface IRosNode {
+
+    }
+
+    note right
+        Dit is de high level interface die 
+        aangeroepen wordt via het ROS systeem
+    end note
+
+    class MovementService {
+
+    }
+
+    enum LogLevel {
+        DEBUG
+        INFO
+        WARNING
+    }
+
+    class Logger {
+        + log (text : string, logLevel : LogLevel) : bool
+    }
+
+    ' TODO(Gerrit): Add note about mutex lock and that kind of stuff
+    
+
+    package Driver {
+        interface IDriver
+
+        enum RobotArmStates {
+            MOVING
+            IDLE
+            ERROR
+        }
+
+        ' TODO(Gerrit): Write contents of note, describing meaning of enum values
+        ' note bottom
+        '     TEst
+        ' end note
+
+        enum RobotArmPosition {
+            OTHER
+            READY
+            PARK
+            STRAIGHT_UP
+        }
+
+        class HighLevelDriver
+        class LowLevelDriver
+
+        RobotArmPosition - HighLevelDriver : - currentRobotArmPosition
+        HighLevelDriver - RobotArmStates : - currentRobotArmState
+        IDriver <|-- HighLevelDriver
+        HighLevelDriver --> LowLevelDriver
+    }
+
+    IRosNode --> MovementService : "- service"
+    IRosNode -> IDriver : "- Driver"
+}
+
+@enduml
