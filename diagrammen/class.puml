@@ -34,7 +34,7 @@ package Application {
 
     package Driver {
         interface IDriver {
-            + setJointAngle(joint : Joints, degrees : int, speedInPercent : float)
+            + setJointAngle(joint : Joints, degrees : int, speedInPercent : float) : void
             + setTimeToComplete(timeInMs : int) : void
             + startMovement() : bool
             + resetQueue() : void
