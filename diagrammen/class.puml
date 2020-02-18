@@ -2,13 +2,15 @@
 
 title Class diagram voor de robotarm
 
+skinparam linetype ortho
+
 package Application {
 
     interface IRosNode {
 
     }
 
-    note right
+    note top
         Dit is de high level interface die 
         aangeroepen wordt via het ROS systeem
     end note
@@ -31,7 +33,16 @@ package Application {
     
 
     package Driver {
-        interface IDriver
+        interface IDriver {
+            + setJointAngle(joint : Joints, degrees : int, speedInPercent : float)
+            + setTimeToComplete(timeInMs : int) : void
+            + startMovement() : bool
+            + resetQueue() : void
+            + getProgressInPercent() : float
+            + emergencyStop() : void
+            + getMinAngle(joint : Joints) : int
+            + getMaxAngle(joint : Joints) : int
+        }
 
         enum RobotArmStates {
             MOVING
@@ -39,10 +50,12 @@ package Application {
             ERROR
         }
 
-        ' TODO(Gerrit): Write contents of note, describing meaning of enum values
-        ' note bottom
-        '     TEst
-        ' end note
+        note bottom
+            MOVING: De arm is aan het bewegen tussen twee posities
+            IDLE: De arm beweegt niet
+            ERROR: De arm kan niet bewegen
+                (noodstop / fysieke fout / verloren verbinding)
+        end note
 
         enum RobotArmPosition {
             OTHER
@@ -51,17 +64,52 @@ package Application {
             STRAIGHT_UP
         }
 
-        class HighLevelDriver
-        class LowLevelDriver
+        note bottom
+            OTHER: De arm is in een niet-gedefinieerde positie
+            READY: De arm is in een positie van waar deze snel kan bewegen
+            PARK: De arm is in een positie waar deze veilig kan uitschakelen
+            STRAIGHT_UP: De arm staat volledig rechtop
+        end note
 
-        RobotArmPosition - HighLevelDriver : - currentRobotArmPosition
-        HighLevelDriver - RobotArmStates : - currentRobotArmState
+        enum Joints {
+            BASE
+            SHOULDER
+            ELBOW
+            WRIST_UP_DOWN
+            GRIPPER
+            WRIST_ROTATE
+        }
+
+        class HighLevelDriver {
+            - currentPosition : int[]
+            - goalPosition : int[]
+        }
+
+        class LowLevelDriver {
+            - minPwm : int[]
+            - maxPwm : int[]
+
+            + setJointPwm(joint : int, pwm : int, speed = 65535 : int) : void
+            + setTimeToComplete(timeInMs : int) : void
+            + setPositionOffset(joint : int, offset : int) : bool
+            + sendCommand() : bool
+            + resetCommand() : void
+            + emergencyStop() : void
+            + getMinPwm(joint : Joints) : int
+            + getMaxPwm(joint : Joints) : int
+        }
+
+        RobotArmPosition "- currentRobotArmPosition" - HighLevelDriver
+        HighLevelDriver - "- currentRobotArmState" RobotArmStates
         IDriver <|-- HighLevelDriver
         HighLevelDriver --> LowLevelDriver
+        HighLevelDriver .> Joints
+        LowLevelDriver .> Joints
     }
 
-    IRosNode --> MovementService : "- service"
-    IRosNode -> IDriver : "- Driver"
+    IRosNode --> "- service" MovementService
+    IRosNode -> "- Driver" IDriver
+    Logger -> "- currentLogLevel" LogLevel 
 }
 
 @enduml
