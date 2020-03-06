@@ -88,10 +88,11 @@ package Application {
         class LowLevelDriver {
             - minPwm : int[]
             - maxPwm : int[]
+            - message : string
 
-            + setJointPwm(joint : int, pwm : int, speed = 65535 : int) : void
+            + setJointPwm(joint : Joints, pwm : int, speed = 65535 : int) : void
             + setTimeToComplete(timeInMs : int) : void
-            + setPositionOffset(joint : int, offset : int) : bool
+            + setPositionOffset(joint : Joints, offset : int) : bool
             + sendCommand() : bool
             + resetCommand() : void
             + emergencyStop() : void
@@ -102,7 +103,7 @@ package Application {
         RobotArmPosition "- currentRobotArmPosition" - HighLevelDriver
         HighLevelDriver - "- currentRobotArmState" RobotArmStates
         IDriver <|-- HighLevelDriver
-        HighLevelDriver --> LowLevelDriver
+        HighLevelDriver --> "- lowLevelDriver" LowLevelDriver
         HighLevelDriver .> Joints
         LowLevelDriver .> Joints
     }
