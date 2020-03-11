@@ -1,19 +1,23 @@
 @startuml
 
-title Protocol state machine for the robot arm driver\n
+title State machine for the robot arm driver\n
 
-mainframe <b>stm</b> Robot arm {protocol}
+mainframe <b>stm</b> Robot arm
 
-[*] --> Initialise 
+[*] --> Configure
 
-Initialise --> Idle : [Initialiseren klaar & arm in start positie]
-Idle --> Move : [Valide commando ontvangen]\n\
-[Arm in positie]
-Move --> Idle : [Arm in positie]
+note right of Configure
+    * Stuur configuratiewaarden voor de assen op
+end note
 
-Idle -> EmergencyStop : [Emergency stop command received]
-Move -> EmergencyStop : [Emergency stop command received]
+Configure --> Running
 
-EmergencyStop --> [*]
+
+
+state Running {
+    Idle --> Move
+    Move --> Idle
+}
+
 
 @enduml
