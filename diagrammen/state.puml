@@ -2,7 +2,24 @@
 
 title State machine for the robot arm driver\n
 
+skinparam linetype ortho
+
 mainframe <b>stm</b> Robot arm
+
+' Configure --> StartPos
+' StartPos --> Idle
+' Idle --> Move
+' Move --> Idle
+
+' Idle -> EmergencyStop
+' Move -> EmergencyStop
+
+' Idle --> StartPos
+' Move --> StartPos
+
+' StartPos --> [*]
+
+' EmergencyStop --> [*]
 
 [*] --> Configure
 
@@ -10,14 +27,18 @@ note right of Configure
     * Stuur configuratiewaarden voor de assen op
 end note
 
-Configure --> Running
+Configure --> Idle
 
+Idle --> Move
+Move --> Idle
 
+Idle --> End
+Move --> End
 
-state Running {
-    Idle --> Move
-    Move --> Idle
-}
+Idle -> EmergencyStop
+Move -> EmergencyStop
 
+End --> [*]
+EmergencyStop --> [*]
 
 @enduml
