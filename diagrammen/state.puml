@@ -3,21 +3,35 @@
 title State machine for the robot arm driver\n
 
 mainframe <b>stm</b> Robot arm
+  ' Configure —> StartPos
+' StartPos —> Idle
+' Idle —> Move
+' Move —> Idle
 
-[*] --> Configure
+' Idle -> EmergencyStop
+' Move -> EmergencyStop
 
-note right of Configure
-    * Stuur configuratiewaarden voor de assen op
-end note
+' Idle —> StartPos
+' Move —> StartPos
 
-Configure --> Running
+' StartPos —> [*]
 
-
-
-state Running {
+' EmergencyStop —> [*]
+state Off
+[*] --> Off
+state On {
+    note right of Configure
+        * Stuur configuratiewaarden voor de assen op
+    end note
+    Configure --> Idle
     Idle --> Move
+    Idle --> Configure
     Move --> Idle
+    
 }
-
+Off --> On
+On --> Off
+On --> EmergencyStop
+EmergencyStop --> [*]
 
 @enduml
