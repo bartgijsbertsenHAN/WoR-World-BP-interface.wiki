@@ -2,36 +2,56 @@
 
 title State machine for the robot arm driver\n
 
+' skinparam linetype ortho
+
 mainframe <b>stm</b> Robot arm
-  ' Configure —> StartPos
-' StartPos —> Idle
-' Idle —> Move
-' Move —> Idle
+
+' Configure --> StartPos
+' StartPos --> Idle
+' Idle --> Move
+' Move --> Idle
 
 ' Idle -> EmergencyStop
 ' Move -> EmergencyStop
 
-' Idle —> StartPos
-' Move —> StartPos
+' Idle --> StartPos
+' Move --> StartPos
 
-' StartPos —> [*]
+' StartPos --> [*]
 
-' EmergencyStop —> [*]
-state Off
-[*] --> Off
-state On {
-    note right of Configure
-        * Stuur configuratiewaarden voor de assen op
-    end note
-    Configure --> Idle
-    Idle --> Move
-    Idle --> Configure
-    Move --> Idle
-    
-}
-Off --> On
-On --> Off
-On --> EmergencyStop
+' EmergencyStop --> [*]
+
+Configure : Entry : getNewConfig(config.txt)
+Configure : Do : setNewConfig()
+Configure : Exit : setToInitPos()
+
+Move : Do : moveToNextPos()
+
+EmergencyStop : Entry : emergencyStop()
+
+End : Entry : setToInitPos()
+End : Do : moveToNextPos()
+
+
+[*] --> Configure
+
+note right of Configure
+    * Stuur configuratiewaarden voor de assen op
+end note
+
+Configure --> Idle : ConfigSet
+Idle --> Configure : Message = NewConfig
+
+Idle --> Move : Message = NewMove
+Move --> Idle : Arm = TargetPos
+
+Idle --> End : Message = EndProgram
+Move --> End : Message = EndProgram
+
+Idle -> EmergencyStop : Message = EmergencyStop
+Move -> EmergencyStop : Message = EmergencyStop
+
+End --> [*]
 EmergencyStop --> [*]
 
 @enduml

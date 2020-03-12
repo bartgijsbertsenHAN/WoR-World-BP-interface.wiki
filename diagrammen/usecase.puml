@@ -9,7 +9,6 @@ package "Robot arm" {
     (Beweeg naar positie)
     (Initialiseer)
 
-    (Beweeg naar positie) <.. (Initialiseer) : <<include>>
 }
 
 rectangle {
@@ -21,6 +20,7 @@ rectangle {
 }
 
 (Beweeg robotarm) - (Beweeg naar positie)
+(Kalibreren) <.. (Initialiseer) : <<include>>
 
 
 

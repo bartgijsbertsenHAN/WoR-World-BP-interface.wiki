@@ -16,10 +16,10 @@ package Logger {
 }
 
 rectangle {
+
     (Servo's kalibreren)
     (Noodstop)
     (Opdracht toevoegen aan wachtrij)
-    (Begrenzing instellen per as)
     (Beweeg naar positie in tijd)
     (Beweeg naar //Park//)
     (Beweeg naar //Ready//)
@@ -29,12 +29,14 @@ rectangle {
     :Gebruiker: - (Opdracht toevoegen aan wachtrij)
     :Gebruiker: - (Servo's kalibreren)
     :Gebruiker: - (Noodstop)
-    :Gebruiker: - (Begrenzing instellen per as)
+    
+    (Beweeg naar positie in tijd) ..> (Opdracht toevoegen aan wachtrij) : <<include>>
+    (Beweeg naar positie in tijd) <.. (Beweeg naar //Park//) : <<extend>>
+    (Beweeg naar positie in tijd) <.. (Beweeg naar //Ready//) : <<extend>>
+    (Beweeg naar positie in tijd) <.. (Beweeg naar //Straight up//) : <<extend>>
+    (Beweeg naar //Park//) ..> (Initialiseer) : <<include>>
 
-    (Beweeg naar positie in tijd) <.. (Beweeg naar //Park//) : <<include>>
-    (Beweeg naar positie in tijd) <.. (Beweeg naar //Ready//) : <<include>>
-    (Beweeg naar positie in tijd) <.. (Beweeg naar //Straight up//) : <<include>>
-    (Beweeg naar //Park//) <.. (Initialiseer)
+    (Servo's kalibreren)  <.. (Initialiseer) : <<include>>
 }
 
 
