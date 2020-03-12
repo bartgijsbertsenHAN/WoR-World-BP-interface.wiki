@@ -28,6 +28,7 @@ note right of Configure
 end note
 
 Configure --> Idle
+Idle --> Configure
 
 Idle --> Move
 Move --> Idle
