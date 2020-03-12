@@ -4,15 +4,19 @@ title Protocol state machine for the robot arm driver\n
 
 mainframe <b>stm</b> Robot arm {protocol}
 
-[*] --> Initialise 
+[*] --> DefaultPosition 
 
-Initialise --> Idle : [Initialiseren klaar & arm in start positie]
+DefaultPosition --> Idle : [Initialiseren klaar & arm in start positie]
+Idle --> DefaultPosition : [Nieuwe configuratie | Einde programma] 
+Move --> DefaultPosition : [Einde programma] 
 Idle --> Move : [Valide commando ontvangen]\n\
 [Arm in positie]
 Move --> Idle : [Arm in positie]
 
-Idle -> EmergencyStop : [Emergency stop command received]
-Move -> EmergencyStop : [Emergency stop command received]
+Idle --> EmergencyStop : [Emergency stop command received]
+Move --> EmergencyStop : [Emergency stop command received]
+
+
 
 EmergencyStop --> [*]
 
