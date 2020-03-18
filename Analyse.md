@@ -4,6 +4,9 @@ In de analyse fase wordt het project gepland. Hier wordt gekeken wat het systeem
 ## Diagrammen
 ### Use case diagram
 
+<details>
+    <summary>PlantUML code</summary>
+
 ```plantuml
 @startuml Use case diagram voor de robotarm
 
@@ -33,7 +36,14 @@ rectangle {
 
 @enduml
 ```
+</details>
+
+![Gerenderde representatie van het ontwerp](https://www.plantuml.com/plantuml/img/ZP112i8m44NtSuh1bLte0KefnOs8Ey43JDjF2RQ9J5DTY7TtYWgr8fX58CbxCpzJz54q3btBnnvSYMsraqQbuqi8oZLOGnaCweYYYot-0TCjIXtS2PeIqLcgapJWnM44s8W5tuXjBJUu0Wrx4ULpw5rqI9ulEsy7QLqFQ49q9r9KKNnZ2JxbTzkNk3UfL2YyQUFD90olVbWpPbh3EdyvapgVqQScP-lrx1-SSfOvNxL3ZJotqL01Nzlq7m00)
+
 #### Gedetailleerde use case diagram
+
+<details>
+    <summary>PlantUML code</summary>
 
 ```plantuml
 @startuml Use case diagram voor de robotarm
@@ -77,11 +87,16 @@ rectangle {
     (Servo's kalibreren)  <.. (Initialiseer) : <<include>>
 }
 
-
-
 @enduml
 ```
+</details>
+
+![Gerenderde representatie van het ontwerp](https://www.plantuml.com/plantuml/img/hLJ1JiCm3BtdAtm33hJtQPecBWW90MBY0zp6P5dRf7BI3JJnxrXROMjfsOJeePATv-VdvxJp495ZKvNm4WXob9UsQ1WhM7lFe0dOPrv0bLBHnfBE0KvkAUF65iGJfMhC2pG4zzuOOjWgaETI8eXKX7XrYArxzLnXj7IKr9GrvYZU87B8byt6EadtoM2Q93_8O0BJgNLvsMYQpSPBzgtEHNU4z8e-b6BA8peZXcrRbGlYjRy8K61fCoOcruxruBqEqTTj-5XhndmP8NfQUpBa0D59FycnNRMe6zeG6N2Y0ceVh0mgCqEqAps0IDCdv29D1u-U2VNxoDaYCbeZOfhw6t7df9iC4OYuNS7Hnk7wp15wDMFsz61Tiqvx0KaoEoreQEc_ikwkmQ33EofwY-JqNvc-5l8FLDtzdI0ypB0phRFddaEZLnhsAdwhbQzZBWhah_C9)
+
 ### Component diagram
+
+<details>
+    <summary>PlantUML code</summary>
 
 ```plantuml
 @startuml Component diagram voor de robotarm
@@ -113,6 +128,9 @@ IROS )- Application
 
 @enduml
 ```
+</details>
+
+![Gerenderde representatie van het ontwerp](https://www.plantuml.com/plantuml/img/ZP1DIWD148NtTOeYhbpCnXD4aeqW29a3I6UwrCAUggQc38JWtQsEJdxGXRryzRsFHoydJ-OVOy6LZbM5n35pUhKquaxLC1EQRZMe4S3P2_sBdDvPQcgtHnRoVILKypUzE0opflTzM6F37S0fnCMcoJ1i2qmJRcOrYvEzf87meIVZLAvBJtqtgBXfwKGp7RkhvuZn01ZlpDxNMdX8pYhm-KkIZNTaPyVwJyVwIBNwvQuW0UR1s9s6VjCjQCHFYhVTpUo1TeZWQXiiINBypXS0)
 
 **Application:**
 De application biedt een interface voor de gebruiker aan om commando's naar de driver te kunnen sturen. De applicatie vertaald de input van de gebruiker naar berichten die de Driver accepteerd.
@@ -137,6 +155,9 @@ Zie hoofdstuk [Messages](#Messages) voor meer informatie over de inhoud van de b
 De aangeboden interface van de robot arm, hiermee kunnen er commando's naar de robot arm gestuurd worden. De interface beidt toegang tot onderandere de beweging en offset van de vrijheidsgraden, hiernaast biedt deze interface meer functionaliteiten aan welke niet gebruikt worden door de Driver. Verdere informatie over de robot arm en deze overige functionaliteiten kan [hier](www.lynxmotion.com/images/data/lynxmotion_ssc-32u_usb_user_guide.pdf) gevonden worden.
 
 ### Domein diagram
+
+<details>
+    <summary>PlantUML code</summary>
 
 ```plantuml
 @startuml Domein model voor de robotarm
@@ -163,8 +184,14 @@ Applicatie - Configuratiebestand
 
 @enduml
 ```
+</details>
+
+![Gerenderde representatie van het ontwerp](https://www.plantuml.com/plantuml/img/XL2x3i8m3Dpp5HOx_r0U4WDYwS3k4bEC4hjoKf10_3k1Ki5G2KjUpdU-iwkKqN8V0wmr4Wj4zHJWechW2KmRBOJeNEOSw1_f430bcDKl00eo0qnGZ-ExWr9xu_E9sAVMq9EyiILTgMLfK-38b0lw69SjkYxm0JCJ3FgTPbQ1Bg08sPUuKZboszkBsb0vI_n7iJ6I6mbSiFI4-nO3Ds_T5T7yu3wcXlbF1FUJPZxbw5n5uiixdm00)
 
 ### Class diagram
+
+<details>
+    <summary>PlantUML code</summary>
 
 ```plantuml
 @startuml Class diagram voor de robotarm
@@ -265,8 +292,14 @@ package Application {
 
 @enduml
 ```
+</details>
+
+![Gerenderde representatie van het ontwerp](https://www.plantuml.com/plantuml/img/dLRRRjiu47ttLmpyKWUDzwN8FWHjKQLs7RMEvSeEWg9O58mqbhccI86ab6Ix_VUEBfOb-PAsUZ4lPyvSE3pcEsEPjcaiuBrWna38MQHP39bI6a84hUuL8U9Upt8hy5cKsN2Pi7nFS8dsAK5GsgvLhvUmOCCY12T910-OvKh2zruFwEFIebwn0C7rbPafOgnsVfG_Kba4gv9YadyZRe6RtFMQHsiGcA5eq8GSeSOo9YFK2XEKyA1qQ27Z3DPemVSMO9wCHOmBDCgmS5Kw3OfKRrI6CKgxG9tne1iOoZI6gOgcHG3VT_6DhsudzSoTVV3goPtZpzpPfCbIUY8QYhD1yXA4Yc1WyT729HYhkOpEyxNIssNj-8p6zqg99kSBM7eZRp11hRazkmGdB7C3TgzI2t5AjCGLR81HrdRDBD3HXQ1Mv2bThGgIacfxSYFDirQ0ZNFRsoiJC6W_Ae8vCX8u-3SVKgp5aZcduuiqeg4Lcf-3IH13LyvH1rZWLa8ncoUNAHxkCozvZ4lrNiM9G8i3IrDNtbHqHyraI1On9Qq6t2neIbND3xcgOQkMEpkDvF1pYYaEZZ17QETQKKB6r3aKs2AB3fXQIaSeWwS5TVK9nXik3vNkhCpn09uz_WgUUgGU5qr1rzUgkCNdBQ_7_YMCg6Dqd5ysBW7f2acETXXXY2jEGzHq1nDbkENOClV7pkZB0VCA2ncZsyXOBX__8HX93RsXfNjyG2fCYshk-9zECErOCkI2HmLFogq9rco3eaEsMFgEExbUVhkTrvoaWTJ-cH82GxBN6AoROjEMXNA5hdrPsaxBNpcBSTlVjNSx7Otzrk9uUkNTjLRkV7UHn_HjvDtDMZiJtvtFE_ObslUMpdBSFDJji1IKQvB6GXyENiuX1AdMrAJpeewanaMFVFsdWueK4qSXUpwdwk6KovZB-KDyn5FC7aziqhtAHMWhXBqZIaCCUpgJR5ahZO4tyFV5nQkBPvJY3mMcBgYtMj5iBnfLBEz83gXDGwK6fmIfYJaGos-ep7xPJcdCy-X6O_Zvuy3HSTr4_RhrkbjzEkXErzOqtMuU7k1PM6Qn3wsfsVqDLvQl_n_-XflXszoHQFLrlzFdHwt_UblLfqPqBaWRK5MjVWLLpatvzkXt7oCTS87T1kWs8gjU5YMWAjdsxT3VFLzwvFuTTHwz1dy2)
 
 ### Protocol state diagram
+
+<details>
+    <summary>PlantUML code</summary>
 
 ```plantuml
 @startuml
@@ -293,6 +326,9 @@ EmergencyStop --> [*]
 
 @enduml
 ```
+</details>
+
+![Gerenderde representatie van het ontwerp](https://www.plantuml.com/plantuml/img/bL8zJyD03DtzApmn85NigAgAH8SEe0eabZR3DUUq9t9sv3X52FZlkA4DK63WndVlo-URjXRKkbm3MBAQSA5YKagDVc64EPJRn8ILADgMK6KjXa4pHaqxqXK3v92uqf09n-j9QtbyiPxWtK1yQGwMRm3Bym97embUKnMwsXRI9al2272Ax5dpw8KkSJbdnqATMb9YVAn3K3phlHDZFm0slOuAw3M_HRZFRQBkYR0KhjAcq-02VCLPuaZe9JS-Gmu5meti_lJuoHuIUvbJ7hngtCVuFKT1OTi5tX0NArx1ykgZzz1uI3kEUqhuJ9XbKlSfd-zDchxD4V1dSEGGYKeb-NRY5_F_I_ry5-rjV840K-BeN-OT)
 
 De bovenstaande diagram beschrijft de toestand van de robot arm zoals te zien vanaf buitenaf.
 
@@ -310,6 +346,9 @@ De robot is gestopt met bewegen en kan niet langer nieuwe commando's ontvangen. 
 
 
 ### State diagram
+
+<details>
+    <summary>PlantUML code</summary>
 
 ```plantuml
 @startuml
@@ -357,6 +396,9 @@ EmergencyStop --> [*]
 
 @enduml
 ```
+</details>
+
+![Gerenderde representatie van het ontwerp](https://www.plantuml.com/plantuml/img/ZPCzRy9038Pt_mflRP6gxXKWgfQ10OGAMzlX82OvDNUExXm-_dqT4aX0RKM6VFXzOZkldL4K4wHqEO1OoGaNOeJGcNLcFU660qf667Z5WYOuJ8BTKlZq07SOlwqlJ30ESuNbK11oa8m1dB5-em9XVpMCulfFgo6-dv80lBBVsBGCXCyuzX8EUar9PhIhbVk72-IDzHJ_riTxApMnv8ctCkUe14nvUtxRwVsIPxG_YMD78IM_FYo4YquRr8qVGPzqvAiQjVXx1VZeVU7Zun3FhG9uLdU3JJD1tdG4rAEdvfTbm7KJDM9fPqn8oEEMTH89eObHdxW0qi9LigwNLQr9abVVN0SN970CN7IXyfHYD2dX0C-MGaislbr0LQmsz3QYwUD5LsQ0IwEMLhQq-ktTr1QtZ3xF0wUwNMssVvWcaJ9N0-_GNQL9UZj_t86g2HttrLQTeZ3ISUbFzWC0)
 
 **Configure:**
 Begin toestand van het programma. De vooraf opgeslagen configuratie wordt hier ingeladen en gestuurd naar de robot arm. Hierna zal de arm worden verplaatst naar de park positie met een halve snelheid. Wanneer er een nieuwe configuratie binnenkomt komt wordt de toestand opnieuw binnen gegaan. Mocht het voorkomen dat de robot arm spanning verliest, kan met deze toestand de configuratie weer worden hersteld.
