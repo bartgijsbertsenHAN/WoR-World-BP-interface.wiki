@@ -416,6 +416,50 @@ Het programma benaderd deze toestand wanneer een emergency stop commando wordt o
 **End:**
 Om het programma te stoppen kan er een end program commando worden aangeroepen. Het programma zal dan deze toestand binnen gaan. In deze toestand zal de robot arm terug gaan naar de park positie met een halve snelheid.
 
+## QoS
+
+### Performance (Timeliness)
+
+Beschrijving | Required QoS | Behaald
+-|-|-
+Als de ­robotarm naar een locatie (een set van samen­ gestelde servohoeken 1 ) wordt gestuurd moet deze binnen 2,3 seconden worden bereikt. | T <= 2.3 sec | X
+
+### Safety
+
+Beschrijving | Required QoS | Behaald
+-|-|-
+Wanneer de noodstop wordt aangeroepen stopt de arm binnen 100 milliseconden. | T <= 100 ms | X
+De noodstop kan altijd worden uitgevoerd zolang de applicatie draait. | Succesrate = 100% | X
+Na de noodstop verwerkt de applicatie geen nieuwe opdrachten meer. | | X
+De robotarm beweegt tijdens het initialiseren met halve snelhied. | Max speed = 50% | X
+De range of motion is aan te passen in graden voor elke DoF. | | X
+
+### Reliability
+
+Beschrijving | Required QoS | Behaald
+-|-|-
+De robotarm kan worden aangestuurd met een maximale afwijking van 1 graden. | Afwijking < 1 graden | X
+De arm beweegt na het opstarten altijd standaard naar de park positie. | | X
+
+### Security
+
+Beschrijving | Required QoS | Behaald
+-|-|-
+De applicatie beschermt de robotarm tegen foutieve input. | | X
+
+### Quality
+
+Beschrijving | Required QoS | Behaald
+-|-|-
+De applicatie geeft aan wanneer een bepaalde beweging niet binnen de tijd gehaald kan worden. | | 
+De applicatie geeft aan wanneer een gegeven hoek niet uitgevoerd kan worden ivm limitieten van de servo's. | |
+De applicatie geeft feedback wanneer input syntactisch niet correct is. | | X
+Tijdens het bewegen kan de arm onderbroken worden met een nieuwe opdracht. | | X
+De afwijking van de servo motoren is aanpasbaar. | | X
+Er kunnen opdrachten worden toegevoegd aan een wachtrij. | |
+Snelheid is instelbaar voor elke DoF in procent van maximale snelheid. | | X
+De tijd van een beweging is instelbaar. | | X
+
 ## Messages
 
 ### EmergencyStop & EndProgram
@@ -426,3 +470,23 @@ Om de configuratie te kunnen instellen wordt dit bericht gebruikt. Het bericht b
 
 ### Control_arm
 Voor een nieuwe beweging wordt er gebruik gemaakt van het control_arm bericht. Control_arm bevindt zich in de Driver package wat maakt dat er `Driver::` gebruikt moet worden in code voor gebruik van control_arm. Het bericht is een service wat betekend dat deze bestaat uit twee onderdelen, een request en response. De request bevat een order array, hierin staat volgorde van assen gekenmerkt met een enum. De order wordt gebruikt voor de andere array in het bericht. Array angles bevat de nieuwe positie van de as in graden. Array speeds bevat de snelheid waarin de nieuwe positie gemaakt moet worden in uS. Time geeft de tijd aan waarin de volledige beweging gemaakt moet worden in mS. De response bevat een boolean array met daarin `True` voor alle assen waarvoor de beweging mogelijk is.
+
+# Gebruik
+
+In dit hoofdstuk kunt u lezen hoe u de interface kunt gebruiken om de robotarm aan te sturen.
+
+## Opzet
+
+Dit hoofdstuk ligt toe hoe u de applicatie opzet voordat u deze kan gebruiken.
+1. Navigeer naar een catkin_workspace.
+2. Voer `git clone git@github.com:bartgijsbertsenHAN/WoR-World-BP-interface.git` uit in een terminal.
+3. Voer `catkin_make` uit in een terminal.
+4. Voer `source devel/setup.bash` uit in een terminal.
+
+## Opstarten
+
+Voor de volgende stappen uit om de applicatie op te starten.
+1. Ga naar de root van de catkin_workspace.
+2. Start een roscore met het commando `roscore`.
+3. Voer `rosrun driver control_node` uit.
+4. Open een nieuwe terminal en voer `rosrun driver driver_node <PORT>` met PORT de USB poort waar de robotarm aan verbonden is. Deze poort is te vinden door `ls /dev/tty*` uit te voeren in een terminal.
